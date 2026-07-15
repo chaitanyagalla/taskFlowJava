@@ -1,5 +1,6 @@
 # Java / Maven
 target/
+.maven-user/
 *.class
 *.jar
 *.war
@@ -28,4 +29,3 @@ Thumbs.db
 *.pid
 *.out
 *.err
-
