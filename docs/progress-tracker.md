@@ -5,9 +5,9 @@
 ## Status Summary
 
 **Current Phase:** 0 - Setup
-**Current Focus:** Task 0.3 complete - next action is task 0.4 (scaffold React frontend)
+**Current Focus:** Task 0.8 config added - verification blocked until Docker Desktop engine is running
 **Live URL:** not deployed yet
-**Blockers:** none
+**Blockers:** Docker Desktop Linux engine is not running, so Postgres/Redis containers cannot start for task 0.8 verification.
 
 ## Phase Checklist
 
@@ -35,6 +35,13 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- In progress: 0.8 Added `application.yml` and `application-dev.yml` with env-var placeholders and local Docker defaults; DB boot verification is pending because Docker Desktop is not running.
+- Done: 0.7 Added `docker-compose.yml` with PostgreSQL 16 and Redis 7 local development services, named volumes, ports, and health checks.
+- Verified: `docker compose config` resolves successfully; Docker prints a user config permission warning outside the repo.
+- Done: 0.6 Installed frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, and jsdom.
+- Verified: `frontend` passes `npm run build` and `npm test` with the fresh scaffold.
+- Done: 0.5 Installed frontend runtime libraries: React Router, TanStack Query, React Hook Form, Zod, MUI, Emotion, dnd-kit, and `@stomp/stompjs`.
+- Done: 0.4 React frontend scaffolded under `frontend/` with Vite and corrected to a React TypeScript app after the generator produced vanilla TypeScript files.
 - Done: 0.3 Added jjwt (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`) and MapStruct (`mapstruct`, `mapstruct-processor`, `lombok-mapstruct-binding`) to the backend build.
 - Verified: `backend` compiles after jjwt and MapStruct additions with `./mvnw.cmd -DskipTests compile`.
 - Done: 0.2 Spring Boot backend scaffolded under `backend/` with Maven wrapper, Java 21 source level, Spring Boot 3.5.16, Web, Data JPA, Security, Validation, PostgreSQL, Redis, Flyway, OpenAPI, WebSocket, Mail, and Actuator.
