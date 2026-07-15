@@ -5,7 +5,7 @@
 ## Status Summary
 
 **Current Phase:** 0 - Setup
-**Current Focus:** Nothing started - next action is task 0.1 (create GitHub repo)
+**Current Focus:** Docs relocated under `docs/`; next action is task 0.1 (create GitHub repo)
 **Live URL:** not deployed yet
 **Blockers:** none
 
@@ -35,6 +35,7 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- Done: Moved planning and reference markdown files into `docs/` so agent instructions match repo paths.
 - Done: Converted planning docs to React + TypeScript frontend guidance.
 - Decision: React frontend stack is Vite, React Router, TanStack Query, React Hook Form, Zod, MUI, dnd-kit, and `@stomp/stompjs`.
 
