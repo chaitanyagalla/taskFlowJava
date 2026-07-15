@@ -18,7 +18,7 @@ TaskFlow is a multi-tenant project management platform built as a production-sty
 
 ## Project Status
 
-Development is starting with the setup phase. See [docs/progress-tracker.md](docs/progress-tracker.md) for current progress and [docs/build-plan.md](docs/build-plan.md) for the phased implementation plan.
+Phase 0 setup is complete: both applications are scaffolded, Neon PostgreSQL connectivity is verified, and Flyway owns the initial schema. Development is now at the Phase 1 auth and tenancy backbone. See [docs/progress-tracker.md](docs/progress-tracker.md) for the exact handoff and [docs/build-plan.md](docs/build-plan.md) for the phased implementation plan.
 
 ## Local Development
 

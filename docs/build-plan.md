@@ -5,16 +5,16 @@
 
 ## Phase 0 - Setup (Day 1)
 
-- [ ] 0.1 Create GitHub repo `taskflow`, add `.gitignore` (Java + Node), MIT license, initial README stub
-- [ ] 0.2 Scaffold backend: Spring Initializr - Maven, Java 21, Spring Boot 3.x; deps: Web, Data JPA, Security, Validation, PostgreSQL Driver, Lombok, Flyway, springdoc-openapi, WebSocket, Mail, Actuator
-- [ ] 0.3 Add backend libraries not included by Spring Initializr: jjwt (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`) and MapStruct (`mapstruct`, `mapstruct-processor`, `lombok-mapstruct-binding`)
-- [ ] 0.4 Scaffold frontend: `npm create vite@latest frontend -- --template react-ts`
-- [ ] 0.5 Install frontend runtime libraries: React Router, TanStack Query, React Hook Form, Zod, MUI, Emotion, dnd-kit, `@stomp/stompjs`
-- [ ] 0.6 Install frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, jsdom
-- [ ] 0.7 Deferred Docker Compose for now; use Neon PostgreSQL for basic development
-- [ ] 0.8 Configure `application.yml` (+ `application-dev.yml`) with env-var placeholders; verify app boots and connects to Postgres
-- [ ] 0.9 Add Flyway migration `V1__init_schema.sql` per architecture.md section 3
-- [ ] 0.10 Commit: `chore: project scaffold with initial schema`
+- [x] 0.1 Create GitHub repo `taskflow`, add `.gitignore` (Java + Node), MIT license, initial README stub
+- [x] 0.2 Scaffold backend: Spring Initializr - Maven, Java 21, Spring Boot 3.x; deps: Web, Data JPA, Security, Validation, PostgreSQL Driver, Lombok, Flyway, springdoc-openapi, WebSocket, Mail, Actuator
+- [x] 0.3 Add backend libraries not included by Spring Initializr: jjwt (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`) and MapStruct (`mapstruct`, `mapstruct-processor`, `lombok-mapstruct-binding`)
+- [x] 0.4 Scaffold frontend: `npm create vite@latest frontend -- --template react-ts`
+- [x] 0.5 Install frontend runtime libraries: React Router, TanStack Query, React Hook Form, Zod, MUI, Emotion, dnd-kit, `@stomp/stompjs`
+- [x] 0.6 Install frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, jsdom
+- [x] 0.7 Deferred Docker Compose for now; use Neon PostgreSQL for basic development
+- [x] 0.8 Configure `application.yml` (+ `application-dev.yml`) with env-var placeholders; verify app boots and connects to Postgres
+- [x] 0.9 Add Flyway migration `V1__init_schema.sql` per architecture.md section 3
+- [x] 0.10 Commit: `chore: project scaffold with initial schema`
 
 ## Phase 1 - Auth & Tenancy Backbone (Days 2-4)
 

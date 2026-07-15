@@ -4,18 +4,18 @@
 
 ## Status Summary
 
-**Current Phase:** 0 - Setup
-**Current Focus:** Neon PostgreSQL selected; next action is completing task 0.8 with Neon connection env vars
+**Current Phase:** 1 - Auth & Tenancy Backbone
+**Current Focus:** 1.1 learning checkpoint - developer implements Organization, User, and Role using JPA/Lombok
 **Live URL:** not deployed yet
-**Blockers:** Neon PostgreSQL connection details must be provided as environment variables before backend boot verification.
-**Completed Setup:** 0.1-0.6 complete; Redis and Docker Compose deferred; 0.8 config supports env vars but Neon boot verification pending.
+**Blockers:** None. Task 1.1 is intentionally developer-written; the agent may review it but must not generate it.
+**Completed Setup:** Phase 0 complete; Neon connection and Flyway V1 migration verified. Redis and Docker Compose remain intentionally deferred.
 
 ## Phase Checklist
 
 | Phase | Status | Completed On |
 |---|---|---|
-| 0 - Setup | In progress | - |
-| 1 - Auth & Tenancy | Not started | - |
+| 0 - Setup | Done | 2026-07-15 |
+| 1 - Auth & Tenancy | In progress | - |
 | 2 - Projects & Tasks API | Not started | - |
 | 3 - React Foundation | Not started | - |
 | 4 - Kanban Board | Not started | - |
@@ -36,6 +36,11 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- Done: 0.8 verified backend startup and PostgreSQL connectivity against the configured Neon database.
+- Done: 0.9 added `V1__init_schema.sql`; Flyway successfully applied version 1 to Neon with all documented tables, constraints, relationships, and indexes.
+- Done: 0.10 prepared the Phase 0 conventional commit `chore: project scaffold with initial schema`.
+- Verified: Backend `mvnw.cmd test` passes (1 test), frontend `npm run build` passes, and frontend `npm test` exits successfully with no test files yet.
+- Done: Phase 0 setup is complete. Current handoff is task 1.1, a developer-written learning checkpoint.
 - Done: Added `.env.example` with blank Neon/Spring environment keys and a local ignored `.env` with the same blank keys; no credentials committed.
 - Decision: Use Neon PostgreSQL instead of local PostgreSQL for setup and task 0.8 verification.
 - Done: Deferred Docker Compose from the initial setup; local development will use Neon PostgreSQL for now.
