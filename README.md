@@ -22,13 +22,13 @@ Development is starting with the setup phase. See [docs/progress-tracker.md](doc
 
 ## Local Development
 
-Set Neon PostgreSQL connection values in your shell, then start the backend and frontend directly.
+Copy `.env.example` to `.env`, fill the blank Neon values locally, then load them into your shell before starting the backend.
 
 ```powershell
-$env:SPRING_PROFILES_ACTIVE='neon'
-$env:TASKFLOW_DATASOURCE_URL='jdbc:postgresql://YOUR_NEON_HOST/YOUR_DATABASE?sslmode=require'
-$env:TASKFLOW_DATASOURCE_USERNAME='YOUR_NEON_USER'
-$env:TASKFLOW_DATASOURCE_PASSWORD='YOUR_NEON_PASSWORD'
+Get-Content .env | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object {
+  $name, $value = $_ -split '=', 2
+  [Environment]::SetEnvironmentVariable($name, $value, 'Process')
+}
 ```
 
 Never commit Neon credentials. Keep them in your local shell, deployment secret store, or an ignored local environment file.

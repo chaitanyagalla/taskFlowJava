@@ -36,6 +36,7 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- Done: Added `.env.example` with blank Neon/Spring environment keys and a local ignored `.env` with the same blank keys; no credentials committed.
 - Decision: Use Neon PostgreSQL instead of local PostgreSQL for setup and task 0.8 verification.
 - Done: Deferred Docker Compose from the initial setup; local development will use Neon PostgreSQL for now.
 - Done: Deferred Redis from the initial setup to keep the basic application path focused on Postgres-backed auth, projects, and tasks.
