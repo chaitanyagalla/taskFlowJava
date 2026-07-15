@@ -5,7 +5,7 @@
 ## Status Summary
 
 **Current Phase:** 0 - Setup
-**Current Focus:** Docs relocated under `docs/`; next action is task 0.1 (create GitHub repo)
+**Current Focus:** Task 0.1 complete - next action is task 0.2 (scaffold Spring Boot backend)
 **Live URL:** not deployed yet
 **Blockers:** none
 
@@ -13,7 +13,7 @@
 
 | Phase | Status | Completed On |
 |---|---|---|
-| 0 - Setup | Not started | - |
+| 0 - Setup | In progress | - |
 | 1 - Auth & Tenancy | Not started | - |
 | 2 - Projects & Tasks API | Not started | - |
 | 3 - React Foundation | Not started | - |
@@ -35,6 +35,7 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- Done: 0.1 repo baseline completed - GitHub remote already existed; added Java/Node `.gitignore`, MIT license, and initial README stub.
 - Done: Moved planning and reference markdown files into `docs/` so agent instructions match repo paths.
 - Done: Converted planning docs to React + TypeScript frontend guidance.
 - Decision: React frontend stack is Vite, React Router, TanStack Query, React Hook Form, Zod, MUI, dnd-kit, and `@stomp/stompjs`.
