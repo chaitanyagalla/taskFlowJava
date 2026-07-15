@@ -7,7 +7,6 @@
 ```text
 [React SPA] --HTTPS--> [Nginx] --> [Spring Boot API :8080]
                                       |--> PostgreSQL :5432
-                                      |--> Redis :6379
 [React SPA] <--WebSocket (STOMP)--> [Spring Boot]
 ```
 
@@ -17,7 +16,7 @@ Single deployable backend (modular monolith). Nginx serves the built React bundl
 
 ```text
 com.taskflow
-|-- config/          # SecurityConfig, WebSocketConfig, RedisConfig, OpenApiConfig, CorsConfig
+|-- config/          # SecurityConfig, WebSocketConfig, OpenApiConfig, CorsConfig
 |-- common/
 |   |-- exception/   # GlobalExceptionHandler (@RestControllerAdvice), custom exceptions
 |   |-- dto/         # ApiResponse<T> envelope, PageResponse<T>
@@ -98,11 +97,11 @@ Password hashing: `BCryptPasswordEncoder` strength 10. CORS: allow only the fron
 - Payloads are small event DTOs `{type, taskId, fromColumn, toColumn, position, actorName}`; client refetches details if needed.
 - Frontend: `@stomp/stompjs` client wrapped in `WebSocketProvider`/`useBoardSocket`; use optimistic UI update on drag, then reconcile from server events.
 
-## 7. Caching (Redis)
+## 7. Caching (Deferred)
 
-- Cache: task list per board (`board:{id}:tasks`), user profile (`user:{id}`). TTL 10 min.
-- Invalidate on write (`@CacheEvict`) - keep it simple, no pub/sub cache sync in MVP.
-- Redis also used for login rate limiting (Phase 2): key `login:attempts:{email}`, max 5 per 15 min.
+- Redis caching is deferred until after the basic MVP works.
+- Future cache candidates: task list per board (`board:{id}:tasks`), user profile (`user:{id}`). TTL 10 min.
+- Future rate limiting candidate: key `login:attempts:{email}`, max 5 per 15 min.
 
 ## 8. Error Handling Contract
 
@@ -152,7 +151,7 @@ frontend/src/
 
 ## 10. Deployment
 
-- `docker-compose.yml`: services `postgres`, `redis`, `backend`, `frontend` (nginx serving React build + reverse proxy).
+- `docker-compose.yml`: services `postgres`, `backend`, `frontend` (nginx serving React build + reverse proxy).
 - Multi-stage Dockerfiles (Maven build to JRE-slim runtime; Node build to nginx:alpine).
 - GitHub Actions: on push to `main`, run tests, build images, SSH deploy to EC2, run `docker compose up -d`.
-- Env vars: `DB_URL, DB_USER, DB_PASS, REDIS_HOST, JWT_SECRET, MAIL_*, FRONTEND_ORIGIN`.
+- Env vars: `DB_URL, DB_USER, DB_PASS, JWT_SECRET, MAIL_*, FRONTEND_ORIGIN`.

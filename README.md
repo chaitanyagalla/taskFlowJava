@@ -4,7 +4,7 @@ TaskFlow is a multi-tenant project management platform built as a production-sty
 
 ## Planned Stack
 
-- Backend: Java 21, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Flyway, PostgreSQL, Redis
+- Backend: Java 21, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Flyway, PostgreSQL
 - Frontend: React, Vite, TypeScript, React Router, TanStack Query, MUI, React Hook Form, Zod, dnd-kit
 - DevOps: Docker, docker-compose, GitHub Actions, AWS EC2, Nginx
 

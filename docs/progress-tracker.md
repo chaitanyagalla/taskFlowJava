@@ -5,9 +5,9 @@
 ## Status Summary
 
 **Current Phase:** 0 - Setup
-**Current Focus:** Task 0.8 config added - verification blocked until Docker Desktop engine is running
+**Current Focus:** Redis deferred; next action is completing task 0.8 by starting Docker Desktop and verifying backend Postgres boot
 **Live URL:** not deployed yet
-**Blockers:** Docker Desktop Linux engine is not running, so Postgres/Redis containers cannot start for task 0.8 verification.
+**Blockers:** Docker Desktop Linux engine is not running, so Postgres container cannot start for task 0.8 verification.
 
 ## Phase Checklist
 
@@ -35,8 +35,10 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- Done: Deferred Redis from the initial setup to keep the basic application path focused on Postgres-backed auth, projects, and tasks.
+- Verified: Active runtime setup has no Redis dependency, Redis env vars, or Redis Compose service; backend compile and Postgres-only `docker compose config` pass.
 - In progress: 0.8 Added `application.yml` and `application-dev.yml` with env-var placeholders and local Docker defaults; DB boot verification is pending because Docker Desktop is not running.
-- Done: 0.7 Added `docker-compose.yml` with PostgreSQL 16 and Redis 7 local development services, named volumes, ports, and health checks.
+- Done: 0.7 Added `docker-compose.yml` with PostgreSQL 16 local development service, named volume, port mapping, and health check.
 - Verified: `docker compose config` resolves successfully; Docker prints a user config permission warning outside the repo.
 - Done: 0.6 Installed frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, and jsdom.
 - Verified: `frontend` passes `npm run build` and `npm test` with the fresh scaffold.
@@ -44,7 +46,7 @@ Legend: Not started / In progress / Done
 - Done: 0.4 React frontend scaffolded under `frontend/` with Vite and corrected to a React TypeScript app after the generator produced vanilla TypeScript files.
 - Done: 0.3 Added jjwt (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`) and MapStruct (`mapstruct`, `mapstruct-processor`, `lombok-mapstruct-binding`) to the backend build.
 - Verified: `backend` compiles after jjwt and MapStruct additions with `./mvnw.cmd -DskipTests compile`.
-- Done: 0.2 Spring Boot backend scaffolded under `backend/` with Maven wrapper, Java 21 source level, Spring Boot 3.5.16, Web, Data JPA, Security, Validation, PostgreSQL, Redis, Flyway, OpenAPI, WebSocket, Mail, and Actuator.
+- Done: 0.2 Spring Boot backend scaffolded under `backend/` with Maven wrapper, Java 21 source level, Spring Boot 3.5.16, Web, Data JPA, Security, Validation, PostgreSQL, Flyway, OpenAPI, WebSocket, Mail, and Actuator.
 - Verified: `backend` compiles with `./mvnw.cmd -DskipTests compile` using JDK 25 as the local runtime and Maven compiler `release 21`.
 - Decision: Spring Initializr currently generated Boot 4.x, so backend was pinned manually to Spring Boot 3.x to match the fixed project stack.
 - Done: 0.1 repo baseline completed - GitHub remote already existed; added Java/Node `.gitignore`, MIT license, and initial README stub.
@@ -84,7 +86,7 @@ Legend: Not started / In progress / Done
 These numbers are on the resume and must be true before applying:
 
 - [ ] 40+ REST endpoints (count via Swagger)
-- [ ] 65% task query latency reduction via Redis (benchmark: measure p95 with/without cache, document method in README)
+- [ ] Redis performance metric deferred until caching is reintroduced after the basic MVP
 - [ ] 80%+ service-layer test coverage (JaCoCo report)
 - [ ] 100+ concurrent users supported (k6 or JMeter smoke test against EC2, document results)
 - [ ] Real-time latency under 100ms perceived (WebSocket event round-trip measurement)

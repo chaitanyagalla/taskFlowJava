@@ -19,7 +19,7 @@ TaskFlow is a **multi-tenant project management platform** (Jira/Trello-style) b
 | Language | Java 21 (LTS), TypeScript |
 | Backend | Spring Boot 3.x, Spring Web, Spring Data JPA, Spring Security, Spring WebSocket (STOMP), Spring Mail |
 | Database | PostgreSQL 16, Flyway migrations |
-| Cache | Redis (Spring Data Redis) |
+| Cache | Deferred until advanced phase |
 | Auth | JWT (jjwt library), stateless, RBAC |
 | Frontend | React + Vite, React Router, TanStack Query, React Hook Form, Zod, MUI, dnd-kit |
 | Build | Maven (backend), Vite (frontend) |
@@ -58,6 +58,7 @@ Organization (tenant)
 - Email notifications (Spring Mail) on task assignment
 - Activity feed + audit logging (JPA Auditing)
 - Analytics dashboard (tasks per user, status distribution, burndown)
+- Redis caching / rate limiting after the basic MVP works
 - Swagger/OpenAPI docs
 - 80%+ service-layer test coverage
 - CI/CD pipeline (GitHub Actions -> EC2)

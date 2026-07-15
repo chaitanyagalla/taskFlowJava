@@ -14,7 +14,7 @@
 | Flyway | managed | `flyway-database-postgresql` artifact required for Postgres in Flyway 10+ |
 | springdoc-openapi | 2.6.x | Artifact: `springdoc-openapi-starter-webmvc-ui`; UI at `/swagger-ui.html` |
 | PostgreSQL driver | managed | Use the Spring Boot managed version |
-| spring-boot-starter-data-redis | managed | Uses Lettuce client by default |
+| spring-boot-starter-data-redis | deferred | Add later for Redis caching/rate limiting after the basic MVP works |
 
 ### jjwt 0.12 quick reference
 ```java
@@ -76,7 +76,7 @@ Claims claims = Jwts.parser().verifyWith(key).build()
 - Vite local dev proxy: configure `/api` and `/ws` in `vite.config.ts` to point at `http://localhost:8080` (avoids CORS during dev).
 
 ## Infra
-- postgres:16-alpine, redis:7-alpine in docker-compose; named volumes for data.
+- postgres:16-alpine in docker-compose; named volume for data.
 - Backend Dockerfile: `maven:3.9-eclipse-temurin-21` build stage -> `eclipse-temurin:21-jre-alpine` runtime.
 - Frontend Dockerfile: `node:20-alpine` build -> `nginx:alpine` + custom nginx.conf (SPA fallback: `try_files $uri $uri/ /index.html;`).
-- EC2: t2.small minimum (t2.micro will OOM building/running JVM + Postgres + Redis; build images in CI, not on the box).
+- EC2: t2.small minimum; build images in CI, not on the box.

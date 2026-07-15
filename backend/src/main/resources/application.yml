@@ -11,10 +11,6 @@ spring:
     username: ${TASKFLOW_DATASOURCE_USERNAME}
     password: ${TASKFLOW_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
-  data:
-    redis:
-      host: ${TASKFLOW_REDIS_HOST}
-      port: ${TASKFLOW_REDIS_PORT}
   flyway:
     enabled: true
   jpa:
@@ -31,4 +27,3 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
-
