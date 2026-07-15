@@ -8,6 +8,7 @@
 **Current Focus:** Docker Compose deferred; next action is completing task 0.8 with a local PostgreSQL instance
 **Live URL:** not deployed yet
 **Blockers:** PostgreSQL 16 must be available locally before backend boot verification for task 0.8.
+**Completed Setup:** 0.1-0.6 complete; Redis and Docker Compose deferred; 0.8 config added but boot verification pending.
 
 ## Phase Checklist
 
