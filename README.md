@@ -6,7 +6,7 @@ TaskFlow is a multi-tenant project management platform built as a production-sty
 
 - Backend: Java 21, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Flyway, PostgreSQL
 - Frontend: React, Vite, TypeScript, React Router, TanStack Query, MUI, React Hook Form, Zod, dnd-kit
-- DevOps: Docker, docker-compose, GitHub Actions, AWS EC2, Nginx
+- DevOps: GitHub Actions, AWS EC2, Nginx, Docker later for deployment
 
 ## MVP Scope
 
@@ -22,4 +22,4 @@ Development is starting with the setup phase. See [docs/progress-tracker.md](doc
 
 ## Local Development
 
-Setup instructions will be added as the backend, frontend, and Docker services are scaffolded.
+Setup instructions will be added as the backend and frontend are completed. For now, run PostgreSQL locally and start the backend/frontend directly.

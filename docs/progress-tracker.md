@@ -5,9 +5,9 @@
 ## Status Summary
 
 **Current Phase:** 0 - Setup
-**Current Focus:** Redis deferred; next action is completing task 0.8 by starting Docker Desktop and verifying backend Postgres boot
+**Current Focus:** Docker Compose deferred; next action is completing task 0.8 with a local PostgreSQL instance
 **Live URL:** not deployed yet
-**Blockers:** Docker Desktop Linux engine is not running, so Postgres container cannot start for task 0.8 verification.
+**Blockers:** PostgreSQL 16 must be available locally before backend boot verification for task 0.8.
 
 ## Phase Checklist
 
@@ -35,11 +35,11 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
+- Done: Deferred Docker Compose from the initial setup; local development will use a directly installed/running PostgreSQL instance for now.
 - Done: Deferred Redis from the initial setup to keep the basic application path focused on Postgres-backed auth, projects, and tasks.
-- Verified: Active runtime setup has no Redis dependency, Redis env vars, or Redis Compose service; backend compile and Postgres-only `docker compose config` pass.
-- In progress: 0.8 Added `application.yml` and `application-dev.yml` with env-var placeholders and local Docker defaults; DB boot verification is pending because Docker Desktop is not running.
-- Done: 0.7 Added `docker-compose.yml` with PostgreSQL 16 local development service, named volume, port mapping, and health check.
-- Verified: `docker compose config` resolves successfully; Docker prints a user config permission warning outside the repo.
+- Verified: Active runtime setup has no Redis dependency, Redis env vars, Redis Compose service, or Docker Compose file.
+- In progress: 0.8 Added `application.yml` and `application-dev.yml` with env-var placeholders and local PostgreSQL defaults; DB boot verification is pending until PostgreSQL 16 is running locally.
+- Decision: Skipped task 0.7 Docker Compose setup for now to reduce local setup friction while building basic functionality.
 - Done: 0.6 Installed frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, and jsdom.
 - Verified: `frontend` passes `npm run build` and `npm test` with the fresh scaffold.
 - Done: 0.5 Installed frontend runtime libraries: React Router, TanStack Query, React Hook Form, Zod, MUI, Emotion, dnd-kit, and `@stomp/stompjs`.

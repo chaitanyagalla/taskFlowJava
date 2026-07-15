@@ -24,7 +24,7 @@ TaskFlow is a **multi-tenant project management platform** (Jira/Trello-style) b
 | Frontend | React + Vite, React Router, TanStack Query, React Hook Form, Zod, MUI, dnd-kit |
 | Build | Maven (backend), Vite (frontend) |
 | Testing | JUnit 5, Mockito, Spring Boot Test, Vitest, React Testing Library |
-| DevOps | Docker, docker-compose, GitHub Actions CI/CD, AWS EC2, Nginx |
+| DevOps | GitHub Actions CI/CD, AWS EC2, Nginx; Docker deferred until deployment |
 | Docs | Swagger / springdoc-openapi |
 
 ## Core Domain Model
@@ -49,7 +49,7 @@ Organization (tenant)
 - Kanban board with drag-and-drop (dnd-kit)
 - Task list view with search / filter / pagination
 - Role-based access: ADMIN, MANAGER, MEMBER
-- Deployed on AWS EC2 with Docker + Nginx
+- Deployed on AWS EC2 with Nginx; Docker can be added during deployment polish
 
 ### Advanced Scope (only after MVP is deployed)
 - Real-time board updates via WebSocket (STOMP)
@@ -81,7 +81,6 @@ Organization (tenant)
 taskflow/
 |-- backend/          # Spring Boot (Maven)
 |-- frontend/         # React + Vite
-|-- docker-compose.yml
 |-- docs/             # these .md files
 `-- README.md
 ```

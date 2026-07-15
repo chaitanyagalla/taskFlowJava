@@ -76,7 +76,7 @@ Claims claims = Jwts.parser().verifyWith(key).build()
 - Vite local dev proxy: configure `/api` and `/ws` in `vite.config.ts` to point at `http://localhost:8080` (avoids CORS during dev).
 
 ## Infra
-- postgres:16-alpine in docker-compose; named volume for data.
-- Backend Dockerfile: `maven:3.9-eclipse-temurin-21` build stage -> `eclipse-temurin:21-jre-alpine` runtime.
-- Frontend Dockerfile: `node:20-alpine` build -> `nginx:alpine` + custom nginx.conf (SPA fallback: `try_files $uri $uri/ /index.html;`).
+- Local development uses a directly installed/running PostgreSQL 16 instance for now.
+- Backend Dockerfile is deferred until deployment work.
+- Frontend Dockerfile and nginx config are deferred until deployment work.
 - EC2: t2.small minimum; build images in CI, not on the box.

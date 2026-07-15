@@ -151,7 +151,7 @@ frontend/src/
 
 ## 10. Deployment
 
-- `docker-compose.yml`: services `postgres`, `backend`, `frontend` (nginx serving React build + reverse proxy).
-- Multi-stage Dockerfiles (Maven build to JRE-slim runtime; Node build to nginx:alpine).
-- GitHub Actions: on push to `main`, run tests, build images, SSH deploy to EC2, run `docker compose up -d`.
+- Local development runs backend, frontend, and PostgreSQL directly for now.
+- Multi-stage Dockerfiles are deferred until deployment work.
+- GitHub Actions deployment flow is deferred until deployment work.
 - Env vars: `DB_URL, DB_USER, DB_PASS, JWT_SECRET, MAIL_*, FRONTEND_ORIGIN`.
