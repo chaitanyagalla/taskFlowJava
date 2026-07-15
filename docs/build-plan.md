@@ -11,7 +11,7 @@
 - [ ] 0.4 Scaffold frontend: `npm create vite@latest frontend -- --template react-ts`
 - [ ] 0.5 Install frontend runtime libraries: React Router, TanStack Query, React Hook Form, Zod, MUI, Emotion, dnd-kit, `@stomp/stompjs`
 - [ ] 0.6 Install frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, jsdom
-- [ ] 0.7 Deferred Docker Compose for now; use local PostgreSQL for basic development
+- [ ] 0.7 Deferred Docker Compose for now; use Neon PostgreSQL for basic development
 - [ ] 0.8 Configure `application.yml` (+ `application-dev.yml`) with env-var placeholders; verify app boots and connects to Postgres
 - [ ] 0.9 Add Flyway migration `V1__init_schema.sql` per architecture.md section 3
 - [ ] 0.10 Commit: `chore: project scaffold with initial schema`

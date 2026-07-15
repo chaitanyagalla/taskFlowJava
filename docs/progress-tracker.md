@@ -5,10 +5,10 @@
 ## Status Summary
 
 **Current Phase:** 0 - Setup
-**Current Focus:** Docker Compose deferred; next action is completing task 0.8 with a local PostgreSQL instance
+**Current Focus:** Neon PostgreSQL selected; next action is completing task 0.8 with Neon connection env vars
 **Live URL:** not deployed yet
-**Blockers:** PostgreSQL 16 must be available locally before backend boot verification for task 0.8.
-**Completed Setup:** 0.1-0.6 complete; Redis and Docker Compose deferred; 0.8 config added but boot verification pending.
+**Blockers:** Neon PostgreSQL connection details must be provided as environment variables before backend boot verification.
+**Completed Setup:** 0.1-0.6 complete; Redis and Docker Compose deferred; 0.8 config supports env vars but Neon boot verification pending.
 
 ## Phase Checklist
 
@@ -36,10 +36,11 @@ Legend: Not started / In progress / Done
 -->
 
 ### 2026-07-15
-- Done: Deferred Docker Compose from the initial setup; local development will use a directly installed/running PostgreSQL instance for now.
+- Decision: Use Neon PostgreSQL instead of local PostgreSQL for setup and task 0.8 verification.
+- Done: Deferred Docker Compose from the initial setup; local development will use Neon PostgreSQL for now.
 - Done: Deferred Redis from the initial setup to keep the basic application path focused on Postgres-backed auth, projects, and tasks.
 - Verified: Active runtime setup has no Redis dependency, Redis env vars, Redis Compose service, or Docker Compose file.
-- In progress: 0.8 Added `application.yml` and `application-dev.yml` with env-var placeholders and local PostgreSQL defaults; DB boot verification is pending until PostgreSQL 16 is running locally.
+- In progress: 0.8 Added `application.yml`, `application-dev.yml`, and `application-neon.yml`; Neon boot verification is pending until connection env vars are provided.
 - Decision: Skipped task 0.7 Docker Compose setup for now to reduce local setup friction while building basic functionality.
 - Done: 0.6 Installed frontend test libraries: Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, and jsdom.
 - Verified: `frontend` passes `npm run build` and `npm test` with the fresh scaffold.

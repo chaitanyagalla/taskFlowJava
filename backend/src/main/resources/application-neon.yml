@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${TASKFLOW_DATASOURCE_URL}
+    username: ${TASKFLOW_DATASOURCE_USERNAME}
+    password: ${TASKFLOW_DATASOURCE_PASSWORD}
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+

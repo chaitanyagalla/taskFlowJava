@@ -6,7 +6,7 @@
 
 ```text
 [React SPA] --HTTPS--> [Nginx] --> [Spring Boot API :8080]
-                                      |--> PostgreSQL :5432
+                                      |--> Neon PostgreSQL
 [React SPA] <--WebSocket (STOMP)--> [Spring Boot]
 ```
 
@@ -37,7 +37,7 @@ com.taskflow
 - **Repository**: Spring Data JPA interfaces. Complex queries via JPA Specifications (task filtering) or `@Query`.
 - **Entities never leave the service layer.** Controllers accept/return DTOs only. Mapping via MapStruct.
 
-## 3. Database Schema (PostgreSQL)
+## 3. Database Schema (Neon PostgreSQL)
 
 ```sql
 organizations (id BIGSERIAL PK, name, slug UNIQUE, created_at)
@@ -151,7 +151,7 @@ frontend/src/
 
 ## 10. Deployment
 
-- Local development runs backend, frontend, and PostgreSQL directly for now.
+- Local development runs backend and frontend directly, with PostgreSQL hosted on Neon.
 - Multi-stage Dockerfiles are deferred until deployment work.
 - GitHub Actions deployment flow is deferred until deployment work.
 - Env vars: `DB_URL, DB_USER, DB_PASS, JWT_SECRET, MAIL_*, FRONTEND_ORIGIN`.

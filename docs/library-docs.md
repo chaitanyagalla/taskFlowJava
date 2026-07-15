@@ -76,7 +76,7 @@ Claims claims = Jwts.parser().verifyWith(key).build()
 - Vite local dev proxy: configure `/api` and `/ws` in `vite.config.ts` to point at `http://localhost:8080` (avoids CORS during dev).
 
 ## Infra
-- Local development uses a directly installed/running PostgreSQL 16 instance for now.
+- Local development uses Neon PostgreSQL for now. Use a JDBC URL with `sslmode=require`.
 - Backend Dockerfile is deferred until deployment work.
 - Frontend Dockerfile and nginx config are deferred until deployment work.
 - EC2: t2.small minimum; build images in CI, not on the box.

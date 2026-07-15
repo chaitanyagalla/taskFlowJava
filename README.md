@@ -4,7 +4,7 @@ TaskFlow is a multi-tenant project management platform built as a production-sty
 
 ## Planned Stack
 
-- Backend: Java 21, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Flyway, PostgreSQL
+- Backend: Java 21, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Flyway, Neon PostgreSQL
 - Frontend: React, Vite, TypeScript, React Router, TanStack Query, MUI, React Hook Form, Zod, dnd-kit
 - DevOps: GitHub Actions, AWS EC2, Nginx, Docker later for deployment
 
@@ -22,4 +22,13 @@ Development is starting with the setup phase. See [docs/progress-tracker.md](doc
 
 ## Local Development
 
-Setup instructions will be added as the backend and frontend are completed. For now, run PostgreSQL locally and start the backend/frontend directly.
+Set Neon PostgreSQL connection values in your shell, then start the backend and frontend directly.
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE='neon'
+$env:TASKFLOW_DATASOURCE_URL='jdbc:postgresql://YOUR_NEON_HOST/YOUR_DATABASE?sslmode=require'
+$env:TASKFLOW_DATASOURCE_USERNAME='YOUR_NEON_USER'
+$env:TASKFLOW_DATASOURCE_PASSWORD='YOUR_NEON_PASSWORD'
+```
+
+Never commit Neon credentials. Keep them in your local shell, deployment secret store, or an ignored local environment file.

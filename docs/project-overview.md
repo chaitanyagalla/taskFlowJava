@@ -18,7 +18,7 @@ TaskFlow is a **multi-tenant project management platform** (Jira/Trello-style) b
 |---|---|
 | Language | Java 21 (LTS), TypeScript |
 | Backend | Spring Boot 3.x, Spring Web, Spring Data JPA, Spring Security, Spring WebSocket (STOMP), Spring Mail |
-| Database | PostgreSQL 16, Flyway migrations |
+| Database | Neon PostgreSQL, Flyway migrations |
 | Cache | Deferred until advanced phase |
 | Auth | JWT (jjwt library), stateless, RBAC |
 | Frontend | React + Vite, React Router, TanStack Query, React Hook Form, Zod, MUI, dnd-kit |
