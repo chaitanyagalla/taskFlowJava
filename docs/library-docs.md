@@ -2,17 +2,18 @@
 
 > Pinned stack + the gotchas that burn hours. Check here before debugging dependency issues.
 
-## Backend (Maven)
+## Backend (Gradle)
 
 | Library | Version | Notes |
 |---|---|---|
-| Spring Boot | 3.3.x | Parent POM manages most versions - do not pin transitive deps manually |
-| Java | 21 (Temurin) | `<java.version>21</java.version>` |
-| jjwt | 0.12.x | API changed vs old tutorials. Use `Jwts.builder().subject(...).signWith(key)` |
+| Spring Boot | 3.5.16 | Spring Boot Gradle plugin manages most versions - do not pin transitive deps manually |
+| Java | 21 (Temurin) | Gradle Java toolchain targets Java 21 and can auto-provision it through Foojay |
+| Gradle | 8.14.3 wrapper | Spring Boot 3.5 supports Gradle 7.6.4+ or 8.4+ |
+| jjwt | 0.13.x | API changed vs old tutorials. Use `Jwts.builder().subject(...).signWith(key)` |
 | Lombok | managed | IntelliJ: enable annotation processing |
-| MapStruct | 1.6.x | Needs `lombok-mapstruct-binding` in annotationProcessorPaths when combined with Lombok |
+| MapStruct | 1.6.x | Needs `lombok-mapstruct-binding` in `annotationProcessor` when combined with Lombok |
 | Flyway | managed | `flyway-database-postgresql` artifact required for Postgres in Flyway 10+ |
-| springdoc-openapi | 2.6.x | Artifact: `springdoc-openapi-starter-webmvc-ui`; UI at `/swagger-ui.html` |
+| springdoc-openapi | 2.8.x | Artifact: `springdoc-openapi-starter-webmvc-ui`; UI at `/swagger-ui.html` |
 | PostgreSQL driver | managed | Use the Spring Boot managed version |
 | spring-boot-starter-data-redis | deferred | Add later for Redis caching/rate limiting after the basic MVP works |
 
@@ -59,7 +60,7 @@ Claims claims = Jwts.parser().verifyWith(key).build()
 | TanStack Query | 5+ | Server-state cache, mutations, invalidation, optimistic updates |
 | React Hook Form | 7+ | Form state with minimal re-renders |
 | Zod | 3+ | Form schemas and API boundary validation where useful |
-| MUI | 5+ | App shell, dialogs, form controls, snackbar, theme tokens |
+| MUI | 7.3.x | App shell, dialogs, form controls, snackbar, theme tokens; pinned for compatible system-prop typings |
 | Emotion | 11+ | Required styling engine for MUI (`@emotion/react`, `@emotion/styled`) |
 | dnd-kit | 6+ | Accessible drag/drop for kanban columns and cards |
 | @stomp/stompjs | 7+ | Phase 6 WebSocket/STOMP client |

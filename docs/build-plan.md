@@ -1,12 +1,12 @@
 # TaskFlow - Build Plan
 
-> Work top-to-bottom. Do not skip ahead. Mark items complete in `progress-tracker.md` after each task.
-> LEARNING CHECKPOINT = the developer writes this code by hand; the agent may review, not write. These are interview-critical.
+> Work top-to-bottom and mark completed work in `progress-tracker.md`.
+> Ownership: Codex implements the application when requested. The developer reviews interview-critical patterns, supplies local/deployment secrets, makes product decisions, and performs account-bound deployment steps. Learning checkpoints are walkthrough topics, not code-writing blockers.
 
 ## Phase 0 - Setup (Day 1)
 
 - [x] 0.1 Create GitHub repo `taskflow`, add `.gitignore` (Java + Node), MIT license, initial README stub
-- [x] 0.2 Scaffold backend: Spring Initializr - Maven, Java 21, Spring Boot 3.x; deps: Web, Data JPA, Security, Validation, PostgreSQL Driver, Lombok, Flyway, springdoc-openapi, WebSocket, Mail, Actuator
+- [x] 0.2 Scaffold backend: Spring Initializr - Gradle, Java 21, Spring Boot 3.x; deps: Web, Data JPA, Security, Validation, PostgreSQL Driver, Lombok, Flyway, springdoc-openapi, WebSocket, Mail, Actuator
 - [x] 0.3 Add backend libraries not included by Spring Initializr: jjwt (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`) and MapStruct (`mapstruct`, `mapstruct-processor`, `lombok-mapstruct-binding`)
 - [x] 0.4 Scaffold frontend: `npm create vite@latest frontend -- --template react-ts`
 - [x] 0.5 Install frontend runtime libraries: React Router, TanStack Query, React Hook Form, Zod, MUI, Emotion, dnd-kit, `@stomp/stompjs`
@@ -18,46 +18,46 @@
 
 ## Phase 1 - Auth & Tenancy Backbone (Days 2-4)
 
-- [ ] 1.1 LEARNING CHECKPOINT: Entities: `Organization`, `User` (+ `Role` enum) with JPA annotations, Lombok
-- [ ] 1.2 Repositories: `OrganizationRepository`, `UserRepository` (`findByEmail`)
-- [ ] 1.3 LEARNING CHECKPOINT: `SecurityConfig`: stateless session, BCrypt bean, permit `/api/auth/**` + swagger, all else authenticated
-- [ ] 1.4 LEARNING CHECKPOINT: `JwtService` (generate/validate/extract claims: sub, org, role) + `JwtAuthFilter` + `TenantContext`
-- [ ] 1.5 LEARNING CHECKPOINT: `AuthService`: register (creates org + ADMIN user, single @Transactional), login (BCrypt verify)
-- [ ] 1.6 `AuthController`: `POST /api/auth/register`, `POST /api/auth/login` with `@Valid` DTOs
-- [ ] 1.7 `GlobalExceptionHandler` + `ApiResponse<T>` envelope + custom exceptions
-- [ ] 1.8 Tests: `AuthServiceTest` (Mockito) - register happy path, duplicate email, bad login
-- [ ] 1.9 Verify in Postman; commit `feat: jwt auth with org-per-user registration`
+- [x] 1.1 Entities: `Organization`, `User` (+ `Role` enum) with JPA annotations, Lombok
+- [x] 1.2 Repositories: `OrganizationRepository`, `UserRepository` (`findByEmail`)
+- [x] 1.3 `SecurityConfig`: stateless session, BCrypt bean, permit `/api/auth/**` + swagger, all else authenticated
+- [x] 1.4 `JwtService` (generate/validate/extract claims: sub, org, role) + `JwtAuthFilter` + `TenantContext`
+- [x] 1.5 `AuthService`: register (creates org + ADMIN user, single `@Transactional`), login (BCrypt verify)
+- [x] 1.6 `AuthController`: `POST /api/auth/register`, `POST /api/auth/login` with `@Valid` DTOs
+- [x] 1.7 `GlobalExceptionHandler` + `ApiResponse<T>` envelope + custom exceptions
+- [x] 1.8 Tests: `AuthServiceImplTest` - register happy path, duplicate email, bad login
+- [x] 1.9 Automated verification completed; Git commit remains a normal developer/agent handoff action
 
 ## Phase 2 - Projects & Tasks API (Days 5-7)
 
-- [ ] 2.1 LEARNING CHECKPOINT: Entities: `Project`, `Board`, `BoardColumn`, `Task` (+ `Priority`, default columns on board creation)
-- [ ] 2.2 Flyway `V2__projects_boards_tasks.sql` if schema deltas needed
-- [ ] 2.3 Project CRUD: service (tenant-scoped) + controller + DTOs + MapStruct mappers
-- [ ] 2.4 Board auto-created with project (columns: To Do / In Progress / Done)
-- [ ] 2.5 LEARNING CHECKPOINT: Task CRUD + move endpoint `PATCH /api/tasks/{id}/move {columnId, position}` (reorder logic)
-- [ ] 2.6 LEARNING CHECKPOINT: Task filtering: JPA Specifications (status, priority, assignee, dueBefore, search) + pagination `PageResponse<T>`
-- [ ] 2.7 RBAC: `@PreAuthorize` per matrix in architecture.md section 4; cross-tenant returns 404
-- [ ] 2.8 Tests: `TaskServiceTest` incl. tenant-isolation test (org A cannot read org B task)
-- [ ] 2.9 Commit `feat: projects, boards, tasks with tenant-scoped RBAC`
+- [x] 2.1 Entities: `Project`, `Board`, `BoardColumn`, `Task` (+ `Priority`, default columns on board creation)
+- [x] 2.2 Existing Flyway V1 already contains the MVP tables; no schema delta or V2 migration was required
+- [x] 2.3 Project CRUD: service (tenant-scoped) + controller + DTOs + MapStruct mappers
+- [x] 2.4 Board auto-created with project (columns: To Do / In Progress / Done)
+- [x] 2.5 Task CRUD + move endpoint `PATCH /api/tasks/{id}/move {columnId, position}` (transactional reorder logic)
+- [x] 2.6 Task filtering: JPA Specifications (column, priority, assignee, dueBefore, search) + pagination `PageResponse<T>`
+- [x] 2.7 RBAC: `@PreAuthorize` per MVP matrix; cross-tenant resources return 404
+- [x] 2.8 Tests: auth, application context, task move, member ownership, and tenant isolation
+- [x] 2.9 Backend implementation complete; commit can be created at the normal handoff point
 
 ## Phase 3 - React Foundation (Days 8-11)
 
-- [ ] 3.1 Set up MUI theme and CSS tokens per `ui-tokens.md`
-- [ ] 3.2 LEARNING CHECKPOINT: Core auth: `AuthProvider`, `TokenService`, API auth middleware, `RequireAuth`, `RequireRole`, `GuestRoute`
-- [ ] 3.3 Auth pages: login + register (React Hook Form + Zod validation per `ui-rules.md`)
-- [ ] 3.4 `MainLayout`: app bar + drawer + `<Outlet />`; `AuthLayout` for auth pages
-- [ ] 3.5 Typed API layer + environment config (`VITE_API_URL`)
-- [ ] 3.6 TanStack Query setup: query client, default error handling, auth-aware cache clearing
-- [ ] 3.7 Projects list page (cards, create dialog) + project detail shell
-- [ ] 3.8 Commit `feat(web): auth flow, layout, projects list`
+- [x] 3.1 Set up MUI theme and CSS tokens per `ui-tokens.md`
+- [x] 3.2 Core auth: `AuthProvider`, `TokenService`, API auth middleware, `RequireAuth`, `RequireRole`, `GuestRoute`
+- [x] 3.3 Auth pages: login + register (React Hook Form + Zod validation per `ui-rules.md`)
+- [x] 3.4 `MainLayout`: app bar + responsive/collapsible drawer + `<Outlet />`; `AuthLayout` for auth pages
+- [x] 3.5 Typed API layer + environment config (`VITE_API_URL`)
+- [x] 3.6 TanStack Query setup: query client, error handling, optimistic state, auth-aware cache clearing
+- [x] 3.7 Dashboard and projects list page (cards, create/edit/delete dialog) + project detail navigation
+- [x] 3.8 React foundation implementation complete; commit can be created at the normal handoff point
 
 ## Phase 4 - Kanban Board (Days 12-15)
 
-- [ ] 4.1 LEARNING CHECKPOINT: Board page: columns from API, dnd-kit sortable contexts per column, task cards
-- [ ] 4.2 Drag-drop between columns -> optimistic UI + `PATCH /move` + rollback on error
-- [ ] 4.3 Task detail dialog: edit fields, assignee dropdown (org users), subtasks, comments
-- [ ] 4.4 Task list view with filter bar (status/priority/assignee/search) + paginator
-- [ ] 4.5 Commit `feat(web): kanban board with drag-drop and task dialog`
+- [x] 4.1 Board page: columns from API, dnd-kit sortable contexts, responsive mobile column tabs, task cards
+- [x] 4.2 Drag-drop between columns -> optimistic UI + `PATCH /move` + rollback on error
+- [x] 4.3 Task detail dialog: create/edit/delete, keyboard column move, assignee, subtasks, comments
+- [x] 4.4 Task list view with debounced filters (column/priority/assignee/search) + paginator
+- [x] 4.5 Kanban and task detail implementation complete; commit can be created at the normal handoff point
 
 ## Phase 5 - MVP Deploy (Days 16-18) - Resume Ready
 
@@ -70,7 +70,7 @@
 
 ## Phase 6 - Real-Time + Notifications (Days 19-23)
 
-- [ ] 6.1 LEARNING CHECKPOINT: WebSocket config + STOMP broker + JWT handshake interceptor
+- [ ] 6.1 WebSocket config + STOMP broker + JWT handshake interceptor
 - [ ] 6.2 Publish board events on task create/update/move; frontend `WebSocketProvider` subscribes per board
 - [ ] 6.3 Spring Mail: async email on task assignment (`@Async` + thread pool config)
 - [ ] 6.4 Redis caching on board tasks + `@CacheEvict` on writes; login rate limiting

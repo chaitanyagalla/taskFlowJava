@@ -22,7 +22,7 @@ TaskFlow is a **multi-tenant project management platform** (Jira/Trello-style) b
 | Cache | Deferred until advanced phase |
 | Auth | JWT (jjwt library), stateless, RBAC |
 | Frontend | React + Vite, React Router, TanStack Query, React Hook Form, Zod, MUI, dnd-kit |
-| Build | Maven (backend), Vite (frontend) |
+| Build | Gradle (backend), Vite (frontend) |
 | Testing | JUnit 5, Mockito, Spring Boot Test, Vitest, React Testing Library |
 | DevOps | GitHub Actions CI/CD, AWS EC2, Nginx; Docker deferred until deployment |
 | Docs | Swagger / springdoc-openapi |
@@ -79,7 +79,7 @@ Organization (tenant)
 
 ```text
 taskflow/
-|-- backend/          # Spring Boot (Maven)
+|-- backend/          # Spring Boot (Gradle)
 |-- frontend/         # React + Vite
 |-- docs/             # these .md files
 `-- README.md

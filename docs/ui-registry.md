@@ -6,55 +6,55 @@
 
 | Component | Export | Path | Status | Notes |
 |---|---|---|---|---|
-| AuthLayout | `AuthLayout` | `layouts/AuthLayout/` | Not built | Centered card on branded background, logo top |
-| MainLayout | `MainLayout` | `layouts/MainLayout/` | Not built | App bar + collapsible drawer + `<Outlet />` |
+| AuthLayout | `AuthLayout` | `layouts/AuthLayout.tsx` | Done | Centered card plus branded desktop panel |
+| MainLayout | `MainLayout` | `layouts/MainLayout.tsx` | Done | App bar + responsive/collapsible drawer + `<Outlet />` |
 
 ## Pages (routed, lazy-loaded)
 
 | Page | Route | Path | Guard | Status |
 |---|---|---|---|---|
-| Login | `/login` | `features/auth/LoginPage/` | guest | Not built |
-| Register | `/register` | `features/auth/RegisterPage/` | guest | Not built |
-| Dashboard | `/dashboard` | `features/dashboard/DashboardPage/` | auth | Not built |
-| Projects List | `/projects` | `features/projects/ProjectsPage/` | auth | Not built |
-| Project Detail (Board) | `/projects/:id/board` | `features/board/BoardPage/` | auth | Not built |
-| Task List View | `/projects/:id/tasks` | `features/tasks/TaskListPage/` | auth | Not built |
+| Login | `/login` | `features/auth/LoginPage.tsx` | guest | Done |
+| Register | `/register` | `features/auth/RegisterPage.tsx` | guest | Done |
+| Dashboard | `/dashboard` | `features/dashboard/DashboardPage.tsx` | auth | Done |
+| Projects List | `/projects` | `features/projects/ProjectsPage.tsx` | auth | Done |
+| Project Detail (Board) | `/projects/:id/board` | `features/board/BoardPage.tsx` | auth | Done |
+| Task List View | `/projects/:id/tasks` | `features/tasks/TaskListPage.tsx` | auth | Done |
 | Analytics | `/projects/:id/analytics` | `features/analytics/AnalyticsPage/` | auth | Not built - Phase 7 |
 | Admin - Users | `/admin/users` | `features/admin/UsersPage/` | auth + role ADMIN | Not built - Phase 7 |
-| Not Found | `*` | `components/NotFound/` | - | Not built |
+| Not Found | `*` | `components/NotFoundPage.tsx` | - | Done |
 
 ## Shared / Presentational Components
 
 | Component | Export | Props | Events | Status | Notes |
 |---|---|---|---|---|---|
-| TaskCard | `TaskCard` | `task: TaskResponse` | `onClick` | Not built | Draggable kanban card: title, priority chip, assignee avatar, due date |
-| PriorityChip | `PriorityChip` | `priority: Priority` | - | Not built | Colored per `ui-tokens.md` |
-| UserAvatar | `UserAvatar` | `name: string; size?: 'sm' \| 'md'` | - | Not built | Initials circle, deterministic bg color from name hash |
-| StatusColumn | `StatusColumn` | `column: ColumnResponse; tasks: TaskResponse[]` | `onTaskDrop` | Not built | dnd-kit sortable column wrapper |
-| EmptyState | `EmptyState` | `icon; title; subtitle; ctaLabel?` | `onCtaClick` | Not built | Used on empty projects/board/list |
-| ConfirmDialog | `ConfirmDialog` | `open; title; message; confirmLabel` | `onConfirm`, `onClose` | Not built | Destructive action confirmations |
-| PageHeader | `PageHeader` | `title; subtitle?; actions?` | - | Not built | Primary page heading and action area |
-| FilterBar | `FilterBar` | `users: UserResponse[]; value: TaskFilters` | `onChange` | Not built | Status/priority/assignee/search, debounced 300ms |
+| TaskCard | `TaskCard` | `task: TaskResponse` | `onClick` | Done | Draggable task summary with dedicated handle |
+| PriorityChip | `PriorityChip` | `priority: Priority` | - | Done | Colored per `ui-tokens.md` |
+| UserAvatar | `UserAvatar` | `name: string; size?: 'sm' \| 'md'` | - | Done | Initials with deterministic color |
+| StatusColumn | `StatusColumn` | `column; fullWidth?` | `onTaskClick`, `onQuickCreate` | Done | Sortable droppable column and inline create |
+| EmptyState | `EmptyState` | `title; subtitle; ctaLabel?` | `onCtaClick` | Done | Used on projects/board/list |
+| ConfirmDialog | `ConfirmDialog` | `open; title; message; confirmLabel` | `onConfirm`, `onClose` | Done | Destructive action confirmations |
+| PageHeader | `PageHeader` | `title; subtitle?; actions?` | - | Done | Primary page heading and action area |
+| FilterBar | `FilterBar` | `columns; users; value` | `onChange` | Done | Column/priority/assignee/search filters |
 
 ## Dialogs
 
 | Dialog | Path | Status | Notes |
 |---|---|---|---|
-| TaskDialog (create/edit) | `features/board/TaskDialog/` | Not built | React Hook Form, subtask checklist, comments tab (Phase 6) |
-| ProjectDialog (create/edit) | `features/projects/ProjectDialog/` | Not built | Name + description |
+| TaskDialog (create/edit) | `features/board/TaskDialog.tsx` | Done | Details, move, delete, subtasks, comments |
+| ProjectDialog (create/edit) | `features/projects/ProjectDialog.tsx` | Done | Name + description |
 | InviteUserDialog | `features/admin/InviteUserDialog/` | Not built - Phase 7 | Email + role select |
 
 ## Core (non-visual)
 
 | Item | Path | Status |
 |---|---|---|
-| AuthProvider / useAuth | `core/auth/` | Not built |
-| TokenService | `core/auth/tokenService.ts` | Not built |
-| RequireAuth / GuestRoute / RequireRole | `core/auth/routes/` | Not built |
-| API client + typed endpoint helpers | `core/api/` | Not built |
-| QueryClient setup | `app/queryClient.ts` | Not built |
+| AuthProvider / useAuth | `core/auth/` | Done |
+| TokenService | `core/auth/tokenService.ts` | Done |
+| RequireAuth / GuestRoute / RequireRole | `core/auth/routes.tsx` | Done |
+| API client + typed endpoint helpers | `core/api/` | Done |
+| QueryClient setup | `app/queryClient.ts` | Done |
 | WebSocketProvider / useBoardSocket | `core/websocket/` | Not built - Phase 6 |
-| API models (mirror backend DTOs) | `core/models/` | Not built |
+| API models (mirror backend DTOs) | `core/models/` | Done |
 
 Legend: Not built / In progress / Done
 

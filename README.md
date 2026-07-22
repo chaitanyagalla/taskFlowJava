@@ -18,7 +18,7 @@ TaskFlow is a multi-tenant project management platform built as a production-sty
 
 ## Project Status
 
-Phase 0 setup is complete: both applications are scaffolded, Neon PostgreSQL connectivity is verified, and Flyway owns the initial schema. Development is now at the Phase 1 auth and tenancy backbone. See [docs/progress-tracker.md](docs/progress-tracker.md) for the exact handoff and [docs/build-plan.md](docs/build-plan.md) for the phased implementation plan.
+The full MVP is implemented: the verified Spring Boot backend is connected to a responsive React frontend with authentication, projects, Kanban drag-and-drop, task list filters, task details, subtasks, and comments. See [docs/backend-api.md](docs/backend-api.md) for the API contract and [docs/progress-tracker.md](docs/progress-tracker.md) for the exact handoff.
 
 ## Local Development
 
@@ -32,3 +32,19 @@ Get-Content .env | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Ob
 ```
 
 Never commit Neon credentials. Keep them in your local shell, deployment secret store, or an ignored local environment file.
+
+Backend Gradle commands run from the repository root:
+
+```powershell
+.\gradlew.bat :backend:compileJava
+.\gradlew.bat :backend:test
+.\gradlew.bat :backend:bootRun
+```
+
+Frontend commands run from `frontend/`:
+
+```powershell
+npm run dev
+npm test
+npm run build
+```

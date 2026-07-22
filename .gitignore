@@ -1,6 +1,8 @@
-# Java / Maven
+# Java / Gradle
 target/
-.maven-user/
+.gradle/
+.gradle-user/
+build/
 *.class
 *.jar
 *.war
